@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="plate" x2=".7" y2="1"><stop stop-color="#fbf8ff"/><stop offset="1" stop-color="#ded4fb"/></linearGradient>
+    <linearGradient id="planet" x2=".65" y2="1"><stop stop-color="#c1a5f4"/><stop offset=".55" stop-color="#9578e6"/><stop offset="1" stop-color="#7054c5"/></linearGradient>
+  </defs>
+  <rect x="66" y="66" width="892" height="892" rx="202" fill="url(#plate)" stroke="#cec1eb" stroke-width="5"/>
+  <g transform="rotate(-27 512 520)">
+    <ellipse cx="512" cy="520" rx="342" ry="97" fill="none" stroke="#9a75d7" stroke-width="35"/>
+    <circle cx="512" cy="520" r="211" fill="url(#planet)"/>
+    <path d="M170 520a342 97 0 0 0 684 0" fill="none" stroke="#7454bd" stroke-width="35" stroke-linecap="round"/>
+  </g>
+  <path d="m767 210 12 35 34 11-34 11-12 35-11-35-35-11 35-11z" fill="#aa8ae0"/>
+</svg>

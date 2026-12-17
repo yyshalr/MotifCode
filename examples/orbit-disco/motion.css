@@ -1,0 +1,39 @@
+:root {
+  /* @motion orbit-color */
+  --orbit-color: #a891df;
+}
+html, body { margin: 0; background: #f5f3fa; }
+[data-stage] { display: block; width: 100vw; height: auto; }
+.accent-line { stroke: var(--orbit-color); }
+.accent-fill { fill: var(--orbit-color); }
+
+/* 小t · 一次起伏 */
+#character-xiaot {
+  transform-origin: 480px 340px;
+  animation-name: xiaot-bounce;
+  animation-duration: 4s;
+  animation-delay: 0s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+@keyframes xiaot-bounce {
+  from {
+    scale: 1;
+    rotate: -4deg;
+    opacity: 0.96;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  50% {
+    scale: 1.08;
+    rotate: 4deg;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  to { scale: 1; rotate: -4deg; opacity: 0.96; }
+}
+#beat-particles {
+  animation: shimmer 3.2s ease-in-out .45s 1 both paused;
+}
+@keyframes shimmer { from { opacity: .62; } 50% { opacity: 1; } to { opacity: .62; } }
+#lyric-chorus { animation: rise 3.4s ease .25s 1 both paused; }
+@keyframes rise { from { transform: translateY(0px); } 50% { transform: translateY(-4px); } to { transform: translateY(0px); } }

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>原生 SVG 呼吸动画</title>
+<style>
+  .pulse { fill: #3178c6; animation-name: breathe; animation-duration: 2s; animation-iteration-count: infinite; }
+  @keyframes breathe {
+    from { opacity: 1; }
+    50% { opacity: 0.25; }
+    to { opacity: 1; }
+  }
+</style>
+<svg data-stage width="160" height="80" viewBox="0 0 160 80" aria-label="呼吸中的圆点">
+  <circle id="beacon" class="pulse" cx="80" cy="40" r="24"/>
+</svg>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "motif-native-source-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "entities": "6.0.1",
+    "parse5": "7.3.0",
+    "postcss": "8.5.33",
+    "saxes": "6.0.0"
+  }
+}

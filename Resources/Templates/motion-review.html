@@ -1,0 +1,348 @@
+<!doctype html>
+<!-- Derived from motion-review. MIT License, Copyright (c) 2026 shalr.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; font-src data: 'self'; img-src data: blob: 'self'; media-src data: blob: 'self'; base-uri 'none'">
+<title>导演审片台</title>
+<style>
+:root{--ink:#33273b;--paper:#faf7f3;--line:#dcd3cd;--muted:#726971;--plum:#654255;--mint:#d1efdf;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}h1,h2,h3,p,dl,dd{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8c72ad;outline-offset:2px}button:disabled{cursor:wait;opacity:.6}.mono,time,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+main{max-width:1600px;margin:auto;padding:22px clamp(14px,2.4vw,40px) 42px}header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}h1{min-width:0;overflow-wrap:anywhere;font-size:clamp(24px,2.5vw,42px);line-height:1.2;letter-spacing:-.045em}header p{font-size:14px;color:var(--plum);white-space:nowrap}header small{font:11px var(--mono);margin-left:9px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,24%);align-items:start;gap:clamp(12px,1.4vw,22px)}.player{color:#fff8ee;background:#29232e;overflow:hidden;border:1px solid #29232e;min-width:0}.viewport{width:100%;aspect-ratio:var(--stage-ratio,16/9);position:relative;contain:layout paint;display:grid;place-items:center;overflow:hidden;background:#e5dff1;color:var(--ink)}.viewport>svg,.viewport>canvas{display:block;width:100%;height:100%}.viewport>iframe{border:0;display:block;position:absolute;top:50%;left:50%;transform-origin:center;pointer-events:none}.player:fullscreen{display:flex;flex-direction:column;justify-content:center}.player:fullscreen .viewport{flex:1;min-height:0;aspect-ratio:auto}.transport{padding:8px 14px 11px;isolation:isolate}.range{display:block;width:100%;accent-color:#d6b9cc;cursor:pointer;margin:0 0 6px;height:20px}.buttons,.actions{display:flex;align-items:center;gap:6px}.actions{flex-wrap:wrap}.buttons{justify-content:space-between;gap:8px;flex-wrap:wrap}.controls{border:1px solid #746572;background:#39303e;color:#fbf7f4;border-radius:4px;height:32px;min-width:36px;padding:2px 9px;font-size:12px}.controls:hover{background:#514353}#play{background:var(--mint);border-color:var(--mint);color:#23382e;min-width:56px;font-weight:700}select.controls{font:12px var(--mono)}output{font-size:12px}#status{color:#f8c6a5;font-size:12px}#status:empty{display:none}[hidden]{display:none!important}
+aside{min-width:0}.heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:6px}.heading h2{font-size:16px}.heading small{color:var(--muted);font-size:11px}nav button{display:grid;width:100%;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:6px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 5px;text-align:left}.sec-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}nav button:hover{background:#f0e7e9}nav button[aria-current=true]{background:var(--plum);color:white;border-color:var(--plum)}.sec-id,nav time{font:11px var(--mono)}.sec-id{font-weight:700}nav time{opacity:.85}
+.now{background:#f1ebe8;border-left:3px solid var(--plum);margin:9px 0 0;padding:7px 10px;display:flex;align-items:baseline;gap:10px;font-size:12px}.now dt{color:var(--muted);white-space:nowrap}.now dd{font-weight:700;overflow-wrap:anywhere}#current-label{font:700 11px var(--mono);color:var(--plum)}.stage-info{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0 0;font-size:11px;color:var(--muted)}
+.sheet{margin-top:23px}.sheet .heading h2{font-size:20px}.sheet .heading p{font-size:12px;color:var(--muted)}.group{display:grid;grid-template-columns:minmax(104px,15%) minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.group h3{font-size:13px;line-height:1.4}.group h3 small{display:block;font:11px var(--mono);color:var(--plum);margin-bottom:3px}.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:5px}.entry{border:1px solid var(--line);border-radius:3px;background:#fffdf8;padding:5px 9px;text-align:left;min-width:0}.entry:hover,.entry[aria-current=true]{background:#eee6ef;border-color:#aa88a0}.entry strong{font-size:13px;display:block;overflow-wrap:anywhere}.entry span{font:10px/1.4 var(--mono);color:var(--muted)}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr) minmax(205px,27%)}.sec-name{font-size:11px}nav button{gap:3px;padding:4px}.stage-info{flex-wrap:wrap;gap:1px 8px}output{font-size:10px}.transport{padding:5px 8px 8px}}
+@media(max-width:680px){main{padding:12px 12px 28px}header{margin-bottom:10px;padding-bottom:8px}header p{font-size:11px}header small{display:block;text-align:right;margin:0;font-size:9px}.studio{grid-template-columns:1fr;gap:14px}#chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}nav button{grid-template-columns:auto minmax(0,1fr);padding:5px 3px}nav time{display:none}.group{grid-template-columns:1fr;gap:5px}.group h3 small{display:inline;margin-right:6px}.entries{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{margin-top:18px}.sheet .heading{flex-wrap:wrap}.sheet .heading h2{font-size:18px}}
+</style></head>
+<body><main>
+<header><h1 id="title">动画审片</h1><p>导演审片台</p></header>
+<div class="studio" id="studio"><div><section class="player" aria-label="源动画播放器">
+<div class="viewport" id="stage" aria-label="动画画面"></div><div class="transport">
+<input class="range" type="range" id="timeline" aria-label="按帧定位" min="0" max="0" step="1" value="0" disabled>
+<div class="buttons"><div class="actions"><button type="button" class="controls" id="play" disabled>播放</button><button type="button" class="controls" id="replay" disabled>重播</button><button type="button" class="controls mono" id="prev" aria-label="上一帧" disabled>−1f</button><button type="button" class="controls mono" id="next" aria-label="下一帧" disabled>+1f</button><select class="controls" id="fps" aria-label="审片帧率" disabled><option value="24">24 fps</option><option value="30">30 fps</option><option value="60" selected>60 fps</option></select><select class="controls" id="speed" aria-label="播放倍速" disabled><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button type="button" class="controls" id="fullscreen" aria-keyshortcuts="F" hidden>全屏</button></div><output id="position" for="timeline"></output></div><p id="status" role="status">请接入动画</p></div></section>
+<div class="stage-info" id="stage-info" hidden><span id="current-section"></span><select class="controls" id="art-shots" aria-label="定位镜头" hidden><option value="">定位镜头</option></select><span id="format" class="mono"></span></div>
+<dl class="now" id="now" hidden><dt>当前提示</dt><dd id="current-cue"></dd></dl></div>
+<aside id="scene-panel" hidden><div class="heading"><h2>段落索引</h2><small id="section-count"></small></div><nav id="chapters" aria-label="段落跳转"></nav></aside></div>
+<section class="sheet" id="cue-panel" aria-labelledby="sheet-title" hidden><div class="heading"><h2 id="sheet-title">提示时间表</h2><p>点击提示，从对应位置播放。</p></div><div id="score"></div></section>
+</main>
+<script id="animation-source">
+/* MOTION_REVIEW_ANIMATION */
+</script>
+<script>
+'use strict';
+
+async function initializeReview(animation) {
+  const el = id => document.getElementById(id);
+  if (!animation) return;
+
+  const stage = el('stage'), slider = el('timeline'), play = el('play');
+  const fpsControl = el('fps'), speedControl = el('speed'), status = el('status');
+  const {title, duration, mount, scenes = [], shots = [], cues = [], audio, format, width, height} = animation;
+  let fps = animation.fps ?? 60;
+  if (!(duration > 0 && Number.isFinite(duration)) || !Number.isFinite(fps) || fps <= 0 ||
+      !Number.isSafeInteger(Math.ceil(duration * fps)) || typeof mount !== 'function') {
+    throw new Error('动画需提供有效的 duration、fps 和 mount');
+  }
+
+  const from = Math.max(0, Math.min(duration, animation.inTime ?? 0));
+  const to = Math.max(from, Math.min(duration, animation.outTime ?? duration));
+  if (!(to > from)) throw new Error('动画播放范围无效');
+  if (width > 0 && height > 0) stage.style.setProperty('--stage-ratio', width + ' / ' + height);
+  const draw = await mount(stage);
+  if (typeof draw !== 'function') throw new Error('mount 必须返回绘制函数');
+  const audioTrack = audio ? new Audio(audio) : null;
+  const audioOffset = animation.audioOffsetSeconds ?? 0;
+  if (audioTrack) audioTrack.preload = 'auto';
+  const first = () => Math.floor(from * fps + 1e-9);
+  const last = () => Math.max(first(), Math.ceil(to * fps - 1e-9) - 1);
+  let frame = -1, paintedTime, painting, position = from, startedAt = 0, raf = 0, request = 0;
+  let running = false, pending = false, speed = 1, audioPlaying = false;
+  const clamp = seconds => Math.max(from, Math.min(to, seconds));
+  const clock = (stamp = performance.now()) => running
+    ? clamp(audioPlaying ? audioTrack.currentTime + audioOffset : position + (stamp - startedAt) * speed / 1000)
+    : position;
+  const showError = error => { status.textContent = '播放失败 · ' + error.message; };
+
+  function seekAudio(seconds) {
+    if (!audioTrack) return;
+    const target = Math.max(0, seconds - audioOffset);
+    audioTrack.currentTime = Number.isFinite(audioTrack.duration) ? Math.min(audioTrack.duration, target) : target;
+  }
+
+  async function playAudio(seconds, id) {
+    const target = seconds - audioOffset;
+    if (!audioTrack || target < 0 || target >= audioTrack.duration) return;
+    seekAudio(seconds);
+    await audioTrack.play();
+    if (id === request) audioPlaying = true;
+  }
+
+  function formatTime(seconds) {
+    const ms = Math.round(seconds * 1000);
+    return Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0') +
+      '.' + String(ms % 1000).padStart(3, '0');
+  }
+
+  function node(tag, cls, text) {
+    const item = document.createElement(tag);
+    if (cls) item.className = cls;
+    if (text !== undefined) item.textContent = text;
+    return item;
+  }
+
+  const chapters = el('chapters'), artMenu = el('art-shots'), score = el('score');
+  const chapterButtons = scenes.map((scene, index) => {
+    const button = node('button');
+    const number = scene.id ?? String(index + 1).padStart(2, '0');
+    button.type = 'button';
+    button.title = scene.name;
+    button.append(node('span', 'sec-id', number), node('span', 'sec-name', scene.name),
+      node('time', '', formatTime(scene.start)));
+    button.onclick = () => seekFrame(Math.ceil(scene.start * fps - 1e-9)).catch(showError);
+    chapters.append(button);
+    return button;
+  });
+  el('scene-panel').hidden = !scenes.length;
+  if (!scenes.length) el('studio').style.gridTemplateColumns = 'minmax(0, 1fr)';
+  el('section-count').textContent = scenes.length + ' 段';
+  shots.forEach((shot, index) => artMenu.add(new Option(shot.name, String(index))));
+  artMenu.hidden = !shots.length;
+  artMenu.onchange = () => {
+    if (artMenu.value !== '') seekFrame(Math.ceil(shots[Number(artMenu.value)].start * fps - 1e-9)).catch(showError);
+  };
+
+  const cueButtons = new Map();
+  if (cues.length) {
+    const groups = scenes.length ? scenes : [{start: 0, name: '动画'}];
+    groups.forEach((scene, index) => {
+      const group = node('section', 'group'), heading = node('h3', '', scene.name);
+      const entries = node('div', 'entries');
+      const end = groups[index + 1]?.start ?? duration;
+      for (const cue of cues.filter(cue => cue.start >= scene.start && cue.start < end)) {
+        const button = node('button', 'entry');
+        button.type = 'button';
+        button.append(node('strong', '', cue.text),
+          node('span', '', formatTime(cue.start) + ' – ' + formatTime(cue.end)));
+        button.onclick = () => {
+          start(cue.start);
+          stage.scrollIntoView({block: 'nearest'});
+        };
+        cueButtons.set(cue, button);
+        entries.append(button);
+      }
+      if (!entries.childElementCount) return;
+      group.append(heading, entries);
+      score.append(group);
+    });
+    el('cue-panel').hidden = false;
+    el('now').hidden = false;
+  }
+
+  function updateSelection(button, current) {
+    if (current) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  }
+
+  async function paint(seconds, force = false) {
+    const next = Math.min(last(), Math.floor(clamp(seconds) * fps + 1e-9));
+    const time = clamp(next / fps);
+    if (!force && next === frame && time === paintedTime) return painting;
+    painting = draw(time, next);
+    frame = next;
+    paintedTime = time;
+    slider.value = String(frame);
+    slider.setAttribute('aria-valuetext', formatTime(time) + '，第 ' + frame + ' 帧');
+    el('position').textContent = formatTime(time) + ' / ' + formatTime(duration) + ' · ' + frame + ' f';
+    const sceneIndex = scenes.findLastIndex(scene => time + 1e-9 >= scene.start);
+    chapterButtons.forEach((button, index) => updateSelection(button, index === sceneIndex));
+    el('current-section').textContent = sceneIndex >= 0 ? scenes[sceneIndex].name : '';
+    const shotIndex = shots.findLastIndex(shot => time + 1e-9 >= shot.start);
+    if (shots.length) artMenu.value = shotIndex >= 0 ? String(shotIndex) : '';
+    const activeCues = cues.filter(cue => time + 1e-9 >= cue.start && time + 1e-9 < cue.end);
+    for (const [cue, button] of cueButtons) updateSelection(button, activeCues.includes(cue));
+    if (cues.length) el('current-cue').textContent = activeCues.map(cue => cue.text).join(' ／ ') || '—';
+    await painting;
+  }
+
+  function stop() {
+    position = clock();
+    request++;
+    running = pending = audioPlaying = false;
+    cancelAnimationFrame(raf);
+    audioTrack?.pause();
+    play.textContent = '播放';
+    play.setAttribute('aria-pressed', 'false');
+  }
+
+  async function seek(seconds) {
+    if (!Number.isFinite(seconds)) throw new TypeError('定位时间必须为有限秒数');
+    stop();
+    position = clamp(seconds);
+    seekAudio(position);
+    await paint(position);
+  }
+
+  function seekFrame(value) {
+    if (!Number.isSafeInteger(value)) throw new TypeError('帧号必须为安全整数');
+    return seek(Math.max(first(), Math.min(last(), value)) / fps);
+  }
+
+  async function tick(stamp) {
+    if (!running) return;
+    const id = request;
+    try {
+      const seconds = clock(stamp);
+      if (seconds >= to) {
+        stop();
+        position = to;
+        await paint(to);
+        if (id + 1 === request) play.textContent = '重播';
+        return;
+      }
+      if (audioPlaying && audioTrack.ended) {
+        position = seconds;
+        startedAt = stamp;
+        audioPlaying = false;
+      } else if (!audioPlaying && seconds >= audioOffset) await playAudio(seconds, id);
+      if (id !== request) return;
+      await paint(seconds);
+      if (running && id === request) raf = requestAnimationFrame(tick);
+    } catch (error) {
+      if (id !== request) return;
+      stop();
+      showError(error);
+    }
+  }
+
+  async function start(seconds = position) {
+    let id;
+    try {
+      const ready = seek(seconds);
+      id = request;
+      pending = true;
+      // Audio play is requested in the same turn as the transport gesture.
+      await Promise.all([ready, playAudio(position, id)]);
+      if (id !== request) return;
+      pending = false;
+      running = true;
+      startedAt = performance.now();
+      play.textContent = '暂停';
+      play.setAttribute('aria-pressed', 'true');
+      status.textContent = '';
+      raf = requestAnimationFrame(tick);
+    } catch (error) {
+      if (id !== undefined && id !== request) return;
+      stop();
+      showError(error);
+    }
+  }
+
+  function toggle() {
+    if (running || pending) {
+      stop();
+      paint(position).catch(showError);
+    } else start(frame === last() ? from : position);
+  }
+
+  function step(delta) { seekFrame(frame + delta).catch(showError); }
+
+  play.onclick = toggle;
+  el('replay').onclick = () => start(from);
+  el('prev').onclick = () => step(-1);
+  el('next').onclick = () => step(1);
+  slider.oninput = () => seekFrame(Number(slider.value)).catch(showError);
+  if (![...fpsControl.options].some(option => Number(option.value) === fps)) {
+    fpsControl.add(new Option(fps + ' fps', String(fps)));
+  }
+  fpsControl.value = String(fps);
+  fpsControl.onchange = () => {
+    fps = Number(fpsControl.value);
+    slider.min = String(first());
+    slider.max = String(last());
+    paint(clock(), true).catch(showError);
+  };
+  speedControl.onchange = () => {
+    if (running && !audioPlaying) {
+      const stamp = performance.now();
+      position = clock(stamp);
+      startedAt = stamp;
+    }
+    speed = Number(speedControl.value);
+    if (audioTrack) audioTrack.playbackRate = speed;
+  };
+  const player = stage.closest('.player'), fullscreen = el('fullscreen');
+  if (document.fullscreenEnabled && player.requestFullscreen && document.exitFullscreen) {
+    fullscreen.hidden = false;
+    fullscreen.onclick = async () => {
+      try {
+        if (document.fullscreenElement === player) await document.exitFullscreen();
+        else await player.requestFullscreen();
+      } catch (error) { status.textContent = '全屏不可用 · ' + error.message; }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      fullscreen.textContent = document.fullscreenElement === player ? '退出全屏' : '全屏';
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest('input,select,textarea,[contenteditable]')) return;
+    if (event.key.toLowerCase() === 'f' && !fullscreen.hidden) {
+      event.preventDefault();
+      fullscreen.click();
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+    if (event.key === ' ' && !event.target.closest('button,summary,a')) {
+      event.preventDefault();
+      toggle();
+    }
+  });
+
+  if (title) el('title').textContent = document.title = title;
+  el('stage-info').hidden = !scenes.length && !shots.length && !format;
+  if (format) el('format').textContent = format;
+  slider.min = String(first());
+  slider.max = String(last());
+  await paint(from);
+  [play, el('replay'), el('prev'), el('next'), slider, fpsControl, speedControl].forEach(control => {
+    control.disabled = false;
+  });
+  play.setAttribute('aria-pressed', 'false');
+  status.textContent = '';
+  window.motionReview = Object.freeze({
+    get duration() { return duration; },
+    get fps() { return fps; },
+    get time() { return paintedTime; },
+    get frame() { return frame; },
+    seek,
+    seekFrame,
+  });
+}
+
+if (window.reviewAnimation) {
+  const status = document.getElementById('status');
+  status.textContent = '正在载入动画…';
+  Promise.resolve(window.reviewAnimation).then(initializeReview).catch(error => {
+    status.textContent = '审片台载入失败 · ' + error.message;
+  });
+}
+</script></body></html>

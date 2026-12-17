@@ -1,0 +1,114 @@
+{
+  "name": "FFmpeg (Lean LGPLv2.1+ Build for Motif Code)",
+  "version": "9.1",
+  "license": "LGPL-2.1-or-later",
+  "gplEnabled": false,
+  "nonfreeEnabled": false,
+  "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+  "sourceTarballSha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "sourceCacheRelative": ".cache/ffmpeg-lgpl/ffmpeg-9.1.tar.xz",
+  "builtAt": "2026-12-09T21:43:09.072Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "configureFlags": [
+    "--disable-gpl",
+    "--disable-nonfree",
+    "--disable-version3",
+    "--disable-everything",
+    "--disable-autodetect",
+    "--disable-doc",
+    "--disable-debug",
+    "--disable-ffplay",
+    "--disable-network",
+    "--disable-shared",
+    "--enable-static",
+    "--enable-ffmpeg",
+    "--enable-ffprobe",
+    "--enable-pthreads",
+    "--enable-zlib",
+    "--enable-videotoolbox",
+    "--enable-audiotoolbox",
+    "--enable-protocol=file,pipe",
+    "--enable-encoder=h264_videotoolbox,hevc_videotoolbox,prores_videotoolbox,prores_ks,png,aac_at,aac,alac_at,alac,pcm_s24le,pcm_s16le",
+    "--enable-decoder=png,h264,hevc,prores,aac,aac_at,flac,mp3,mp3float,opus,vorbis,alac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_u8,wrapped_avframe,rawvideo",
+    "--enable-muxer=mp4,mov,image2,null,wav",
+    "--enable-demuxer=image2,image2pipe,mov,mp4,flac,wav,mp3,ogg,aac,matroska,pcm_s16le,pcm_s24le",
+    "--enable-indev=lavfi",
+    "--enable-parser=h264,hevc,aac,flac,mpegaudio,opus,vorbis",
+    "--enable-bsf=setts,aac_adtstoasc,extract_extradata,h264_mp4toannexb,hevc_mp4toannexb",
+    "--enable-filter=scale,format,fps,setpts,pad,crop,null,anull,aresample,aformat,atrim,asetpts,afade,apad,adelay,anullsrc,trim,color,testsrc2",
+    "--extra-cflags=-mmacosx-version-min=13.0 -Os",
+    "--extra-ldflags=-mmacosx-version-min=13.0 -Wl,-dead_strip"
+  ],
+  "binaries": {
+    "ffmpeg": {
+      "path": "bin/ffmpeg",
+      "bytes": 6684736,
+      "sha256": "94fec1c2573daa73b8a292000ea8738ea92216aaf8559033f1fd09d68c0c9f48"
+    },
+    "ffprobe": {
+      "path": "bin/ffprobe",
+      "bytes": 6470576,
+      "sha256": "1353ce034315e6f83b9f4ce75ba399f994e54affc896013d194d0fb98e929e64"
+    }
+  },
+  "verification": {
+    "versionLine": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "matrix": [
+      {
+        "name": "h264.mp4",
+        "codec": "h264",
+        "tag": "avc1",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "hevc.mp4",
+        "codec": "hevc",
+        "tag": "hvc1",
+        "profile": "Main",
+        "pixFmt": "yuv420p",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "prores422.mov",
+        "codec": "prores",
+        "tag": "apcn",
+        "profile": "Standard",
+        "pixFmt": "yuv422p10le",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "prores422hq.mov",
+        "codec": "prores",
+        "tag": "apch",
+        "profile": "HQ",
+        "pixFmt": "yuv422p10le",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "prores4444.mov",
+        "codec": "prores",
+        "tag": "ap4h",
+        "profile": "4444",
+        "pixFmt": "yuva444p12le",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "prores4444xq.mov",
+        "codec": "prores",
+        "tag": "ap4x",
+        "profile": "XQ",
+        "pixFmt": "yuva444p12le",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  }
+}

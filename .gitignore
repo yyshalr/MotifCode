@@ -1,0 +1,52 @@
+# Local research checkouts, evidence and macOS metadata
+/reference-repos/
+/logs/
+.DS_Store
+._*
+.idea/
+
+# Dependencies, build products and caches
+node_modules/
+.build/
+.swiftpm/
+*.xcresult
+MotifCode.xcodeproj/xcuserdata/
+MotifCode.xcodeproj/project.xcworkspace/xcuserdata/
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+.vite/
+.parcel-cache/
+.turbo/
+*.tsbuildinfo
+dist/
+dist-ssr/
+build/
+target/
+DerivedData/
+coverage/
+
+# Source recordings and encoded media stay outside Git by default
+*.[fF][lL][aA][cC]
+*.[wW][aA][vV]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[mM][pP][23]
+*.[mM]4[aAbBpPvV]
+*.[aA][aA][cC]
+*.[oO][gG][gGaAvV]
+*.[oO][pP][uU][sS]
+*.[wW][mM][aAvV]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM][kK][vVaA]
+*.[wW][eE][bB][mM]
+*.[aA][vV][iI]
+*.[mM][pP][gG]
+*.[mM][pP][eE][gG]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
+
+# Per-project editor metadata
+.motif/

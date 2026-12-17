@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>shalr Motion · 帧控制示例</title>
+<link rel="stylesheet" href="style.css">
+<svg id="stage" data-stage width="240" height="120" viewBox="0 0 240 120" role="img" aria-label="两块浮动色块与一颗移动圆点">
+  <rect width="240" height="120" fill="#efeae1"/>
+  <rect id="tile-a" data-motion-id="tile-a" data-track="tile-a" class="tile" x="20" y="30" width="36" height="36"/>
+  <rect id="tile-b" data-motion-id="tile-b" data-track="tile-b" class="tile" x="150" y="30" width="36" height="36"/>
+  <circle id="orb" data-motion-id="orb" data-track="orb" cx="80" cy="94" r="9" fill="#ae492d"/>
+</svg>
+<img src="mark.svg" width="16" height="16" alt="">
+<button id="play" type="button">播放</button>
+<button id="pause" type="button">暂停</button>
+<script src="scene.js"></script>
+</html>

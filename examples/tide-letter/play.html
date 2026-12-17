@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐来信 · The Tide Letter</title>
+<style>
+  * {box-sizing:border-box}
+  html {color-scheme:dark;background:#0f1829;color:#ffe5bd;font:15px system-ui,sans-serif}
+  body {min-height:100svh;margin:0;display:grid;place-items:center}
+  main {width:min(100%,calc((100svh - 64px)*16/9));max-width:1600px}
+  article {aspect-ratio:16/9}
+  svg {width:100%;height:100%;display:block}
+  footer {display:flex;gap:16px;align-items:center;padding:14px 18px;font-variant-numeric:tabular-nums}
+  input {min-width:0;flex:1;accent-color:#ff967e}
+  button {border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+</style>
+<main>
+  <article aria-label="电台播音员在港口，夕阳渐隐，月亮升起。"></article>
+  <footer>
+    <button type="button">播放</button>
+    <input type="range" min="0" step="any" value="0" aria-label="播放进度">
+    <output></output>
+  </footer>
+</main>
+<script type="module">
+  import {duration, frameSVG} from './src/scene.js';
+  const stage=document.querySelector('article'), play=document.querySelector('button');
+  const scrub=document.querySelector('input'), clock=document.querySelector('output');
+  let start, request;
+  scrub.max=duration;
+  function draw(t) {
+    stage.innerHTML=frameSVG(t);
+    scrub.value=t;
+    clock.value=t.toFixed(2)+' / '+duration.toFixed(2);
+  }
+  function pause() {
+    cancelAnimationFrame(request);
+    request=undefined;
+    play.textContent='播放';
+  }
+  function update(now) {
+    draw((Math.max(0,now-start)/1000)%duration);
+    request=requestAnimationFrame(update);
+  }
+  function toggle() {
+    if (request!=null) return pause();
+    play.textContent='暂停';
+    start=performance.now()-1000*Number(scrub.value);
+    request=requestAnimationFrame(update);
+  }
+  scrub.oninput=()=>{ pause(); draw(Number(scrub.value)); };
+  play.onclick=toggle;
+  draw(2);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0); toggle(); }
+</script>
+</html>

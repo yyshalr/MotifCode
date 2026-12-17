@@ -1,0 +1,29 @@
+:root {
+  /* @motion shared-color */
+  --accent: #3178c6;
+}
+
+svg { display: block; }
+
+.tile {
+  fill: var(--accent);
+  stroke: #243443;
+  /* @motion shared-rule */
+  stroke-width: 4px;
+  animation-name: lift;
+  animation-duration: 2s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+@keyframes lift {
+  from { transform: translateY(0px); }
+  /* @motion key-offset */
+  50% {
+    /* @motion key-height */
+    transform: translateY(-12px);
+    /* @motion key-curve */
+    animation-timing-function: linear;
+  }
+  to { transform: translateY(0px); }
+}

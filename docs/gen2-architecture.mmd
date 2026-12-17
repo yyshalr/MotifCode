@@ -1,0 +1,94 @@
+---
+title: Motif Code Gen2 · 源码编辑架构
+config:
+  theme: base
+  htmlLabels: false
+  themeCSS: ".edgeLabel .labelBkg { opacity: 1 !important; }"
+  themeVariables:
+    fontFamily: 'PingFang SC, Helvetica Neue, sans-serif'
+    fontSize: '16px'
+    lineColor: '#64748b'
+    primaryTextColor: '#14243a'
+    secondaryTextColor: '#14243a'
+    tertiaryTextColor: '#14243a'
+    edgeLabelBackground: '#ffffff'
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 305
+    padding: 13
+    subGraphTitleMargin:
+      top: 6
+      bottom: 23
+    nodeSpacing: 62
+    rankSpacing: 44
+    curve: monotoneY
+---
+flowchart TB
+  %% Gen2 · 2.0.0-swift.5 · 蓝色为原生宿主，绿色为 Node.js，紫色为跨层流程，虚线为中止路径。
+  %% Swift 和 Node.js 的跨进程请求均通过 SourceBridgeClient 与 bridge.cjs。
+  subgraph read["01　打开工程与定位对象"]
+    disk[("作品源码与资源<br/>HTML · CSS · SVG · JavaScript")]
+    ui("原生工作台 · WorkbenchStore<br/>SwiftUI 与 AppKit")
+    bridge("源码桥 · 逐行 JSON<br/>SourceBridgeClient ⇄ bridge.cjs")
+    engine("Node.js · 工程分析与来源标记<br/>EngineProject · CompilerGraph")
+    stage("WebKit 舞台与离屏观测<br/>执行作品与追踪副本")
+    frame("当前帧绑定 · frame-evidence<br/>节点 → 实例 → 调用与声明")
+    timeline("全片时间轴 · TimelineProjection<br/>按身份汇总出现区间")
+    ui <--> bridge
+    disk --> engine
+    bridge --> engine
+    engine --> stage
+    stage -->|节点与运行信息| frame
+    stage -->|按需跨帧观测| timeline
+  end
+  subgraph edit["02　编辑规划"]
+    actions("画布 · 检查器 · 时间轴 · MCP<br/>指定目标、属性与作用范围")
+    plan("操作规划 · operation-planner<br/>核对修订、来源、引用和授权")
+    changes("局部变换<br/>属性与矢量 · 结构与素材<br/>表达式与停点 · 片段时间 · 三维")
+    stop("目标不明确或缺少授权<br/>要求确认或停止编辑")
+    direct("手改源码 · 撤销与重做<br/>source.setFile · history")
+    bridge --> direct
+    frame --> actions
+    timeline --> actions
+    actions --> plan
+    plan --> changes
+    plan -.-> stop
+  end
+  subgraph review["03　候选验证与草稿发布"]
+    tx("事务管理 · TransactionManager<br/>暂存候选，恢复已接受的状态")
+    checks("离屏验证 · OffscreenWKRenderer<br/>对照目标与非目标行为")
+    draft("已接受的内存草稿<br/>发布快照，更新历史与预览")
+    reject("拒绝或超时<br/>丢弃候选，保留原草稿")
+    changes -->|补丁与资源| tx
+    direct -->|文本或历史状态| tx
+    tx -->|候选快照与验证计划| checks
+    checks -->|transaction.resolve · 通过| draft
+    checks -.-> reject
+  end
+  subgraph save["04　保存工程或导出作品"]
+    guard("显式保存 · prepareSave / save<br/>校验运行结果、修订与磁盘状态")
+    write[("项目锁与 SaveJournal<br/>写回作品源码与资源")]
+    conflict("冲突或校验失败<br/>停止写入，保留草稿")
+    frozen("冻结导出快照<br/>检查修订与资源")
+    output("HTML 审片台 · PNG 序列<br/>视频编码需 FFmpeg")
+    draft -->|保存 · ⌘S| guard
+    draft -->|导出| frozen
+    frozen --> output
+    guard --> write
+    guard -.-> conflict
+  end
+
+  classDef swift fill:#e4efff,stroke:#5480bd,color:#163965,stroke-width:1.4px
+  classDef nodejs fill:#dff5ee,stroke:#3b9582,color:#124f46,stroke-width:1.4px
+  classDef shared fill:#eee9ff,stroke:#8973c0,color:#45337e,stroke-width:1.4px
+  classDef files fill:#203854,stroke:#203854,color:#ffffff,stroke-width:1.5px
+  classDef fail fill:#fff2e6,stroke:#c6874f,color:#80431d,stroke-dasharray:4 3
+  class ui,stage,timeline,actions,checks swift
+  class engine,frame,plan,changes,tx nodejs
+  class direct,bridge,draft,guard,frozen,output shared
+  class disk,write files
+  class stop,reject,conflict fail
+  style read fill:#f7faff,stroke:#cad8ef,color:#1f416c
+  style edit fill:#f6fcfa,stroke:#c0dfd7,color:#135748
+  style review fill:#faf8ff,stroke:#d7cef0,color:#4f407f
+  style save fill:#f7faff,stroke:#cad8ef,color:#1f416c
