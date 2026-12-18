@@ -24,6 +24,10 @@
 
 </div>
 
+[官网](https://motifc.shalr.asia/) · [下载 DMG](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg) · [全部发行文件](https://github.com/yyshalr/MotifCode/releases/tag/v2.0.0-swift.5)
+
+> **概念验证版（PoC）**，仍有已知缺陷，建议使用工程副本体验。完整版本待开发。
+>
 > **Gen2 已定稿，停止维护。** 最终核心版本为 `2.0.0-swift.5`。本版保留完整的原生编辑器源码，供学习、修改和自行移植。
 
 [![《潮汐来信》中的电台播音员、海港与明信片](./docs/tide-letter.png)](./examples/tide-letter/)
@@ -36,7 +40,7 @@
 
 使用搭载 Apple Silicon 的 Mac、macOS 26 或更高版本，以及 Node.js 22.13 或更高版本。即使使用预构建应用，源码编辑仍需本机安装 Node.js。
 
-**使用应用包**　解压 macOS arm64 压缩包，将 `MotifCode.app` 拖到「应用程序」。应用采用本地 ad hoc 签名，未经 Apple 公证，系统可能阻止启动。也可以从源码构建。
+**使用应用包**　打开 DMG 或解压 macOS arm64 压缩包，将 `MotifCode.app` 拖到「应用程序」。应用采用本地 ad hoc 签名，未经 Apple 公证，系统可能阻止启动。也可以从源码构建。
 
 **从源码构建**　另需完整的 Xcode、Swift 6.2 或更高版本、Python 3 和 npm。在源码根目录执行以下命令。脚本会安装锁定的依赖、生成 Xcode 工程并构建应用。
 

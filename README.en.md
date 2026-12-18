@@ -24,6 +24,10 @@ A Web animation editor for macOS. Adjust the scene and timing visually, then kee
 
 </div>
 
+[Website](https://motifc.shalr.asia/) · [Download DMG](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg) · [All release files](https://github.com/yyshalr/MotifCode/releases/tag/v2.0.0-swift.5)
+
+> **Proof of concept (PoC).** This release has known bugs. Try it on a copy of your project. A full version has yet to be developed.
+>
 > **Gen2 is final and no longer maintained.** The last core version is `2.0.0-swift.5`. The native editor source is available to study, modify, and port.
 
 [![A radio host, a harbor and a postcard in The Tide Letter](./docs/tide-letter.png)](./examples/tide-letter/)
@@ -36,7 +40,7 @@ A Web animation editor for macOS. Adjust the scene and timing visually, then kee
 
 You need an Apple Silicon Mac running macOS 26 or later and Node.js 22.13 or later. The prebuilt app also uses a local Node.js installation for source editing.
 
-**Prebuilt app** — Unzip the macOS arm64 archive and drag `MotifCode.app` to Applications. The app carries an ad hoc signature and has not been notarized by Apple. macOS may block it from opening. You can also build it locally.
+**Prebuilt app** — Open the DMG or unzip the macOS arm64 archive and drag `MotifCode.app` to Applications. The app carries an ad hoc signature and has not been notarized by Apple. macOS may block it from opening. You can also build it locally.
 
 **Build from source** — Install the full Xcode toolchain with Swift 6.2 or later, Python 3, and npm. Run these commands from the source root. The script installs the locked dependencies, generates the Xcode project, and builds the app.
 
