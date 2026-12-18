@@ -2,9 +2,9 @@
 
 # Motif Code
 
-**Edit animation on the canvas. See what changed in the source.**
+**Edit on the canvas. See the changes in code.**
 
-A Web animation editor for macOS. Adjust the scene and timing visually, then keep working in code.
+An open-source animation editor for macOS. Adjust web animations on the canvas and timeline, then keep working in the same source files.
 
 <p>
   <a href="./LICENSE"><img src="https://assets.shalr.asia/badges/mit.svg" alt="MIT" height="44"></a>
@@ -22,32 +22,52 @@ A Web animation editor for macOS. Adjust the scene and timing visually, then kee
   <a href="#source-and-tests">Source and tests</a>
 </p>
 
+<p>
+  <a href="https://motifc.shalr.asia/">Interactive demo</a> ·
+  <a href="https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg"><strong>Download for Mac (DMG)</strong></a> ·
+  <a href="https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-Gen2-source.zip">Source and examples</a> ·
+  <a href="https://github.com/yyshalr/MotifCode/releases/tag/v2.0.0-swift.5">All release files</a>
+</p>
+
 </div>
 
-[Website](https://motifc.shalr.asia/) · [Download DMG](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg) · [All release files](https://github.com/yyshalr/MotifCode/releases/tag/v2.0.0-swift.5)
-
-> **Proof of concept (PoC).** This release has known bugs. Try it on a copy of your project. A full version has yet to be developed.
+> [!IMPORTANT]
+> **This is a proof of concept.** It has known bugs. Work on a copy and review the diff before saving. A full version has yet to be developed and has no release date.
 >
-> **Gen2 is final and no longer maintained.** The last core version is `2.0.0-swift.5`. The native editor source is available to study, modify, and port.
+> This repository preserves the final Gen2 release, `2.0.0-swift.5`. Maintenance has ended. You’re welcome to modify or port it under the MIT License.
+
+Suppose an AI assistant gets your animation almost right, but one clip starts half a second early. If the clip is independently editable, drag it half a second to the right on the timeline. Once you save, you and your assistant can keep editing the same source files. Motif Code works without an AI service.
 
 [![A radio host, a harbor and a postcard in The Tide Letter](./docs/tide-letter.png)](./examples/tide-letter/)
 
-[The Tide Letter](./examples/tide-letter/) is an eight-second SVG animation. [scene.js](./examples/tide-letter/src/scene.js) controls when the postcard appears and how the water shimmers. You can adjust the scene in Motif Code, edit the files directly, or continue working with an AI assistant.
+[The Tide Letter](./examples/tide-letter/) is an eight-second SVG animation. [scene.js](./examples/tide-letter/src/scene.js) controls when the postcard appears and how the water shimmers.
 
 ---
 
 ## Quick start
 
-You need an Apple Silicon Mac running macOS 26 or later and Node.js 22.13 or later. The prebuilt app also uses a local Node.js installation for source editing.
+Try the [interactive demo](https://motifc.shalr.asia/). Scroll through the page, then drag the playhead to explore Fold frame by frame. Install the Mac app to edit your own files.
 
-**Prebuilt app** — Open the DMG or unzip the macOS arm64 archive and drag `MotifCode.app` to Applications. The app carries an ad hoc signature and has not been notarized by Apple. macOS may block it from opening. You can also build it locally.
+1. Use an **Apple Silicon** Mac running **macOS 26 or later**. Source editing requires **Node.js 22.13 or later** on your Mac, even with the prebuilt app.
+2. Open the [DMG](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg) and drag `MotifCode.app` to Applications. You can also unzip the [app archive](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.zip). Both contain the same editor. The DMG includes the updated icon.
+3. Open a local HTML file or web project folder. You can start with any project in the `examples/` folder of the [source archive](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-Gen2-source.zip).
 
-**Build from source** — Install the full Xcode toolchain with Swift 6.2 or later, Python 3, and npm. Run these commands from the source root. The script installs the locked dependencies, generates the Xcode project, and builds the app.
+The app is ad hoc signed and has not been notarized by Apple. macOS may block it from opening. You can also [build from source](#source-and-tests).
+
+<details>
+<summary>Verify your download</summary>
+
+Save the [DMG checksum](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/MotifCode-macOS-arm64.dmg.sha256) next to the DMG and run this command from that directory.
 
 ```bash
-bash Tools/build-app.sh
-open dist/MotifCode.app
+shasum -a 256 -c MotifCode-macOS-arm64.dmg.sha256
 ```
+
+[SHA256SUMS](https://github.com/yyshalr/MotifCode/releases/download/v2.0.0-swift.5/SHA256SUMS) covers only the two ZIP archives linked above. Place both ZIPs and the checksum file in the same directory and run `shasum -a 256 -c SHA256SUMS`.
+
+</details>
+
+---
 
 ## Edit a keyframe
 
@@ -77,10 +97,15 @@ You can inspect expression curves and edit numeric parameters when the editor ca
 
 ## Compatibility and limits
 
-- Open a local HTML file or a Web project folder. When several objects share a function, the editor may ask you to confirm the scope. You can still edit the source directly when a property cannot be mapped reliably.
-- Repeated edits to shared calls can add wrappers. External formatting or changes to instance order may affect subsequent edits. Work on a copy and review the diff before saving.
-- The release archives omit FFmpeg and FFprobe. To export video, select a local `ffmpeg` executable in the export settings and keep `ffprobe` in the same directory.
-- The app ships for macOS arm64 only. For a port, start with the [Swift core](./Sources/MotifCore/) and [Node.js source bridge](./Tools/source-bridge/). The [workbench](./Sources/MotifCodeApp/) uses SwiftUI, AppKit, and WebKit. Builds and runtime behavior on other platforms are unverified.
+- **Editable scope** depends on whether the editor can trace a visual element to its source. The dot above has explicit CSS keyframes. The [Canvas orbit example](./examples/canvas-orbit/scene.js) exposes its radius as `orbitRadius`. A scene may preview correctly even when individual shapes have no editable layer.
+- **Shared code and external edits.** When objects share a function, check whether you intend to change one instance or every call. Repeated edits can add wrappers. If you or an AI assistant reformat the code or reorder an array, reopen the project and check the target and scope again. Edit the source directly if the mapping is unclear.
+- **Saving and exporting.** Saving updates the project files. Exporting creates an HTML review page, PNG sequence, or video from the draft. Save the project separately. The release omits FFmpeg and FFprobe. For video export, select a local `ffmpeg` in the export settings and keep `ffprobe` in the same directory.
+
+### Windows and other ports
+
+The app ships for macOS arm64 only. The [workbench](./Sources/MotifCodeApp/) uses SwiftUI, AppKit, and WebKit. The lab has no Windows hardware for testing and no confirmed plans for a Windows release.
+
+For a port, start with the [Swift core](./Sources/MotifCore/) and [Node.js source bridge](./Tools/source-bridge/). Assess what you can reuse before building a native interface and preview for your platform. Other platforms are untested. Third-party maintainers provide support for their own builds.
 
 ---
 
@@ -89,6 +114,13 @@ You can inspect expression curves and edit numeric parameters when the editor ca
 [Gen2 architecture diagram in Chinese](./docs/gen2-architecture.svg) · [Mermaid source](./docs/gen2-architecture.mmd)
 
 The [architecture guide in Chinese](./docs/architecture.md) follows a fill color edit from object selection through scope checks to saving the source.
+
+**Build from source** — Install the full Xcode toolchain with Swift 6.2 or later, Python 3, and npm. Run these commands from the source root. The script installs the locked dependencies, generates the Xcode project, and builds the app.
+
+```bash
+bash Tools/build-app.sh
+open dist/MotifCode.app
+```
 
 After building from the source release, which includes the standard layer test fixture, run the checks below. The second command skips tests that require local encoders. The third checks the bridge and dependencies actually loaded by the app.
 
